@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>U.S. Consumer Verification &amp; Allocation Network (2026)</title>
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --bg-container: #ffffff;
+            --text-title: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --accent-blue: #0284c7;
+            --btn-premium: #0f172a;
+            --btn-hover: #1e293b;
+            --border-color: #e2e8f0;
+            --alert-red: #dc2626;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-body); padding: 12px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; -webkit-font-smoothing: antialiased; padding-bottom: 75px; }
+        
+        .portal-wrapper { max-width: 460px; width: 100%; background: var(--bg-container); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px 16px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); margin: 10px auto; }
+        
+        /* Clean Institutional Header Component */
+        .portal-header { border-bottom: 1px solid var(--border-color); padding-bottom: 14px; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+        .secure-badge-icon { background: var(--btn-premium); color: white; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; letter-spacing: 0.5px; }
+        .header-text h1 { font-size: 16px; font-weight: 800; color: var(--text-title); letter-spacing: -0.3px; }
+        .header-text p { font-size: 11px; color: var(--text-muted); margin-top: 1px; font-weight: 500; }
+        
+        /* Single Authoritative Global Countdown Timer */
+        .global-timer-bar { background: #fef2f2; border: 1px solid #fee2e2; color: var(--alert-red); padding: 10px; border-radius: 8px; font-size: 12px; font-weight: 700; text-align: center; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; letter-spacing: 0.3px; }
+        #session-clock { color: #ffffff; background: var(--alert-red); padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 12px; }
+        
+        /* Mid-Page Native Ad Slot Anchor (মাঝখানের বিজ্ঞাপন) */
+        .mid-sponsor-node { width: 100%; background: #f8fafc; border: 1px dashed var(--border-color); border-radius: 8px; padding: 10px; text-align: center; font-size: 10px; color: #94a3b8; margin-bottom: 16px; min-height: 50px; display: flex; align-items: center; justify-content: center; text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* 2-Column Clean Shopping Grid (মোবাইল ফ্রেন্ডলি প্রফেশনাল গ্রিড) */
+        .shopping-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+        .product-node { background: var(--bg-container); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s ease; }
+        .product-node:hover { border-color: #cbd5e1; box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
+        
+        .node-image { width: 100%; height: 110px; background-size: cover; background-position: center; border-radius: 8px; background-color: #f1f5f9; margin-bottom: 10px; border: 1px solid var(--border-color); }
+        .product-node h3 { font-size: 12px; font-weight: 700; color: var(--text-title); line-height: 1.4; margin-bottom: 4px; }
+        .node-meta-status { font-size: 10px; font-weight: 700; color: var(--accent-blue); text-transform: uppercase; margin-bottom: 8px; display: block; letter-spacing: 0.3px; }
+        
+        /* Split Coupon Code Psychology Box */
+        .split-code-container { display: flex; align-items: center; justify-content: center; gap: 1px; font-family: 'Courier New', Courier, monospace; font-size: 11px; font-weight: 700; background: #f1f5f9; padding: 5px; border-radius: 4px; border: 1px solid var(--border-color); margin-bottom: 10px; color: var(--text-body); }
+        .code-locked { filter: blur(4px); background: rgba(0,0,0,0.05); color: transparent; user-select: none; border-radius: 2px; }
+        
+        /* Premium Action Button Style */
+        .premium-trigger-btn { display: block; width: 100%; background: var(--btn-premium); color: #ffffff; text-decoration: none; padding: 9px; border-radius: 6px; font-weight: 700; font-size: 12px; text-align: center; transition: all 0.15s ease; border: 1px solid var(--btn-premium); box-shadow: 0 2px 4px rgba(15,23,42,0.08); }
+        .premium-trigger-btn:hover { background: var(--btn-hover); border-color: var(--btn-hover); transform: translateY(-0.5px); }
+        
+        /* Viral Verification Accelerator Box */
+        .multiplier-notification { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 12px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px; width: 100%; }
+        .multiplier-icon { font-size: 18px; color: #16a34a; line-height: 1; margin-top: 1px; }
+        .multiplier-details h4 { font-size: 12px; font-weight: 700; color: #14532d; margin-bottom: 2px; }
+        .multiplier-details p { font-size: 11px; color: #166534; line-height: 1.4; }
+        
+        /* Sticky Floating Bottom Ad Container (নিচের এড) */
+        .floating-footer-ad { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); max-width: 460px; width: 100%; height: 55px; background: #ffffff; border-top: 1px solid var(--border-color); z-index: 9999; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 -8px 20px rgba(0,0,0,0.03); }
+        .legal-footer { text-align: center; border-top: 1px solid var(--border-color); padding-top: 12px; font-size: 10px; color: var(--text-muted); margin-top: 12px; line-height: 1.5; }
+    </style>
+    
+    <!-- [ADSTERRA POPUNDER ENGINE SCRIPT] -->
+    <script>
+        // আপনার Adsterra/Monetag পপ-আন্ডার জাভাস্ক্রিপ্ট কোডটি এখানে পেস্ট করবেন
+    </script>
+</head>
+<body>
+
+<div class="portal-wrapper">
+    <!-- Clean Institutional Header -->
+    <header class="portal-header">
+        <div class="secure-badge-icon">US</div>
+        <div class="header-text">
+            <h1>National Verification &amp; Allowance Portal</h1>
+            <p>🔒 Secure 256-Bit Encrypted Database Node (2026)</p>
+        </div>
+    </header>
+
+    <!-- Authoritative Single Global Countdown Timer -->
+    <div class="global-timer-bar">
+        ⏱️ Reserved Allocation Session Expires In: <span id="session-clock">03:00</span>
+    </div>
+
+    <!-- CENTER ADSENSE/ADSTERRA BANNER PLACEMENT (মাঝখানের ছোট এড) -->
+    <div class="mid-sponsor-node">
+        <!-- এখানে আপনার ৩২০x৫০ এড কোড পেস্ট করবেন -->
+        [ Sponsor Content Allocation Node ]
+    </div>
+
+    <!-- 2-Column Clean Structured Grid with Real Apparel Images -->
+    <div class="shopping-grid">
+        
+        <!-- Card 1: Apparel -->
+        <div class="product-node">
+            <div class="node-image" style="background-image: url('https://unsplash.com');"></div>
+            <div>
+                <span class="node-meta-status">● Allocation Available</span>
+                <h3>$100 Premium Apparel Voucher</h3>
+            </div>
+            <div style="margin-top: 10px;">
+                <div class="split-code-container">
+                    <span>AMZ-CLTH-</span>
+                    <span class="code-locked">XXXX</span>
+                </div>
+                <!-- আপনার ১ম CPAGrip বা CPAlead অফার লিংক এখানে বসাবেন -->
+                <a href="YOUR_CPA_URL_1" target="_blank" class="premium-trigger-btn">Reveal Code</a>
+            </div>
+        </div>
+
+        <!-- Card 2: Shoes -->
+        <div class="product-node">
+            <div class="node-image" style="background-image: url('https://unsplash.com');"></div>
+            <div>
+                <span class="node-meta-status">● Allocation Available</span>
+                <h3>$100 Active Footwear Voucher</h3>
+            </div>
+            <div style="margin-top: 10px;">
+                <div class="split-code-container">
+                    <span>AMZ-SHOE-</span>
+                    <span class="code-locked">XXXX</span>
+                </div>
+                <!-- আপনার ২য় অফার লিংক এখানে বসাবেন -->
+                <a href="YOUR_CPA_URL_2" target="_blank" class="premium-trigger-btn">Reveal Code</a>
+            </div>
+        </div>
+
+        <!-- Card 3: Jacket -->
+        <div class="product-node">
+            <div class="node-image" style="background-image: url('https://unsplash.com');"></div>
+            <div>
+                <span class="node-meta-status">● Allocation Available</span>
+                <h3>$100 Outerwear Voucher</h3>
+            </div>
+            <div style="margin-top: 10px;">
+                <div class="split-code-container">
+                    <span>AMZ-JACK-</span>
+                    <span class="code-locked">XXXX</span>
+                </div>
+                <!-- আপনার ৩য় অফার লিংক এখানে বসাবেন -->
+                <a href="YOUR_CPA_URL_3" target="_blank" class="premium-trigger-btn">Reveal Code</a>
+            </div>
+        </div>
+
+        <!-- Card 4: Accessories/Watch -->
+        <div class="product-node">
